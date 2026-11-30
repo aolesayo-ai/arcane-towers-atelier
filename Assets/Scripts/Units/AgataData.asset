@@ -12,13 +12,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: afb894afecdd4fc4face92f8511531bb, type: 3}
   m_Name: AgataData
   m_EditorClassIdentifier: Assembly-CSharp::UnitData
-  unitName: 
-  icon: {fileID: -2507752072007468347, guid: f489956bf7ee7f5478bc68c9e26307d3, type: 3}
-  prefab: {fileID: 0}
-  manaCost: 3
-  maxHealth: 1800
-  damage: 100
+  displayName: "\u0410\u0433\u0430\u0442\u0430"
+  enemyDisplayName: "\u041A\u0430\u043C'\u044F\u043D\u0438\u0439 \u0433\u043E\u043B\u0435\u043C"
+  cost: 5
+  portrait: {fileID: -2507752072007468347, guid: f489956bf7ee7f5478bc68c9e26307d3, type: 3}
+  maxHp: 2200
+  damage: 120
+  attackInterval: 1.5
   attackRange: 1.5
-  moveSpeed: 1
-  unitType: 0
-  targetType: 2
+  detectionRadius: 5
+  moveSpeed: 1.2
+  bodyRadius: 0.7
+  isFlying: 0
+  canTarget: 4
+  hitDelay: 0.25
+  projectilePrefab: {fileID: 0}
+  projectileSpeed: 9
+  framesFolder: Agata
+  framesPerSecond: 5
+  idleFramesPerSecond: 2
+  framesScale: 1
+  framesPixelsPerUnit: 27
+  playerPrefab: {fileID: 4857059361104428694, guid: 3eadf50d0371e2f4e86d43a1899d8193, type: 3}
+  enemyPrefab: {fileID: 4857059361104428694, guid: 3eadf50d0371e2f4e86d43a1899d8193, type: 3}
+  attackSfx: {fileID: 0}

@@ -12,13 +12,29 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: afb894afecdd4fc4face92f8511531bb, type: 3}
   m_Name: RicheData
   m_EditorClassIdentifier: Assembly-CSharp::UnitData
-  unitName: 
-  icon: {fileID: -6642328303735486470, guid: 9139cbfb44769d241b14c8e05c48548c, type: 3}
-  prefab: {fileID: 0}
-  manaCost: 3
-  maxHealth: 240
-  damage: 45
+  displayName: "\u0420\u0456\u0447\u0435"
+  enemyDisplayName: "\u0413\u043E\u0440\u0433\u0443\u043B\u044C\u044F"
+  cost: 4
+  portrait: {fileID: -6642328303735486470, guid: 9139cbfb44769d241b14c8e05c48548c, type: 3}
+  maxHp: 400
+  damage: 65
+  attackInterval: 1
   attackRange: 3
+  detectionRadius: 5
   moveSpeed: 3
-  unitType: 1
-  targetType: 0
+  bodyRadius: 0.4
+  isFlying: 1
+  canTarget: -1
+  hitDelay: 0.25
+  projectilePrefab: {fileID: 0}
+  projectileSpeed: 9
+  shootsBolt: 1
+  boltColor: {r: 1, g: 0.55, b: 0.86, a: 1}
+  boltSize: 0.35
+  boltHeight: 0.5
+  framesFolder: Riche
+  framesPerSecond: 6
+  framesScale: 1
+  playerPrefab: {fileID: 3668221050296489292, guid: fe897a475d9ec2341b4c67681f346ec8, type: 3}
+  enemyPrefab: {fileID: 3668221050296489292, guid: fe897a475d9ec2341b4c67681f346ec8, type: 3}
+  attackSfx: {fileID: 0}

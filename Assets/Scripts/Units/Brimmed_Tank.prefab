@@ -114,9 +114,10 @@ GameObject:
   - component: {fileID: 5577914577432716305}
   - component: {fileID: 3579958795383812323}
   - component: {fileID: 2115890545558974891}
-  - component: {fileID: 6539685362903119523}
   - component: {fileID: 2466239233145094465}
   - component: {fileID: 6458489003722162302}
+  - component: {fileID: 3155001411713719791}
+  - component: {fileID: 8022866054786353230}
   m_Layer: 0
   m_Name: Brimmed_Tank
   m_TagString: Untagged
@@ -212,24 +213,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 839dfdd5579f89945b5d9cd31df0f182, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UnitMovement
-  speed: 1
-  waypointsParent: {fileID: 0}
---- !u!114 &6539685362903119523
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4857059361104428694}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 23ffe05148d129a47acfca5941e23108, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::UnitRangedAttack
-  unitData: {fileID: 11400000, guid: 1fc7114c5f37cc44bad900353e4d0506, type: 2}
-  damage: 15
-  attackRange: 3.5
-  attackInterval: 1.5
 --- !u!114 &2466239233145094465
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -242,20 +225,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c5f8be9062fcef548a8b7b8fe8b34a0b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
-  unitData: {fileID: 11400000, guid: 1fc7114c5f37cc44bad900353e4d0506, type: 2}
-  maxHealth: 100
-  currentHealth: 0
-  destroyOnDeath: 1
-  healthBarImage: {fileID: 5975340934641599104}
-  uiHealthSprites:
-  - {fileID: -5693451635876229907, guid: 4ec59635ee9d5894a8e0e1f858561436, type: 3}
-  - {fileID: -4280193686495458424, guid: 918c576e9ce59424e9e4ec8fdad582d6, type: 3}
-  - {fileID: 7254024337669347083, guid: 5178db367a7836f45b504bf838f0d056, type: 3}
-  - {fileID: 1576344156231742523, guid: 0cf5167940aeaaa49aaf56222d92d976, type: 3}
-  - {fileID: 6936742967781971644, guid: 6619f1520bd35b24ba5f656b71007489, type: 3}
-  healthText: {fileID: 3780407772909455453}
-  buildingRenderer: {fileID: 0}
-  destructionSprites: []
 --- !u!61 &6458489003722162302
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -302,6 +271,34 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.0001, y: 0.0001}
   m_EdgeRadius: 0
+--- !u!114 &3155001411713719791
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4857059361104428694}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbbb15c35c50df94ebb5a62ad9df18bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UnitCombat
+--- !u!114 &8022866054786353230
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4857059361104428694}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6081c12bcfb0f040b317d22aa8aa724, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Unit
+  spriteRenderer: {fileID: 0}
+  animator: {fileID: 0}
+  spawnDelay: 0.5
+  corpseTime: 1.2
 --- !u!1 &6395225760771976994
 GameObject:
   m_ObjectHideFlags: 0
@@ -313,6 +310,7 @@ GameObject:
   - component: {fileID: 4401721325257420312}
   - component: {fileID: 260906528100718324}
   - component: {fileID: 5975340934641599104}
+  - component: {fileID: 1816188461165079781}
   m_Layer: 5
   m_Name: HealthBarImage
   m_TagString: Untagged
@@ -378,6 +376,29 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &1816188461165079781
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6395225760771976994}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f78362524828f94ca84f87e199d42ba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HealthBar
+  health: {fileID: 0}
+  image: {fileID: 0}
+  stageSprites:
+  - {fileID: -5693451635876229907, guid: 4ec59635ee9d5894a8e0e1f858561436, type: 3}
+  - {fileID: -4280193686495458424, guid: 918c576e9ce59424e9e4ec8fdad582d6, type: 3}
+  - {fileID: 7254024337669347083, guid: 5178db367a7836f45b504bf838f0d056, type: 3}
+  - {fileID: 1576344156231742523, guid: 0cf5167940aeaaa49aaf56222d92d976, type: 3}
+  - {fileID: 6936742967781971644, guid: 6619f1520bd35b24ba5f656b71007489, type: 3}
+  slider: {fileID: 0}
+  label: {fileID: 0}
+  canvasSortingOrder: 1000
 --- !u!1 &8899498924751237367
 GameObject:
   m_ObjectHideFlags: 0

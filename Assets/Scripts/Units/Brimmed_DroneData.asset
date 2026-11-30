@@ -12,13 +12,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: afb894afecdd4fc4face92f8511531bb, type: 3}
   m_Name: Brimmed_DroneData
   m_EditorClassIdentifier: Assembly-CSharp::UnitData
-  unitName: "\u0433\u043E\u0440\u0433\u0443\u043B\u044F"
-  icon: {fileID: 0}
-  prefab: {fileID: 0}
-  manaCost: 4
-  maxHealth: 260
+  displayName: "\u041B\u0456\u0442\u0430\u044E\u0447\u0435 \u041E\u043A\u043E"
+  enemyDisplayName: 
+  cost: 4
+  portrait: {fileID: 0}
+  maxHp: 260
   damage: 45
+  attackInterval: 1
   attackRange: 3
+  detectionRadius: 5
   moveSpeed: 3
-  unitType: 1
-  targetType: 0
+  bodyRadius: 0.4
+  isFlying: 1
+  canTarget: 7
+  hitDelay: 0.25
+  projectilePrefab: {fileID: 0}
+  projectileSpeed: 9
+  framesFolder: Brimmed_Drone
+  framesPerSecond: 7
+  idleFramesPerSecond: 3
+  framesScale: 1
+  framesPixelsPerUnit: 27
+  playerPrefab: {fileID: 4857059361104428694, guid: 2bfc2f1a5b19ff740a281f8f6d213759, type: 3}
+  enemyPrefab: {fileID: 4857059361104428694, guid: 2bfc2f1a5b19ff740a281f8f6d213759, type: 3}
+  attackSfx: {fileID: 0}

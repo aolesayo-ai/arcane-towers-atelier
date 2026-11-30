@@ -12,13 +12,31 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: afb894afecdd4fc4face92f8511531bb, type: 3}
   m_Name: Brimmed_MageData
   m_EditorClassIdentifier: Assembly-CSharp::UnitData
-  unitName: 
-  icon: {fileID: 0}
-  prefab: {fileID: 0}
-  manaCost: 3
-  maxHealth: 320
+  displayName: "\u0411\u0435\u0437\u043B\u0438\u043A\u0438\u0439 \u043C\u0430\u0433"
+  enemyDisplayName: 
+  cost: 3
+  portrait: {fileID: 0}
+  maxHp: 320
   damage: 55
+  attackInterval: 1
   attackRange: 5
+  detectionRadius: 6.5
   moveSpeed: 1.8
-  unitType: 0
-  targetType: 1
+  bodyRadius: 0.35
+  isFlying: 0
+  canTarget: 5
+  hitDelay: 0.25
+  projectilePrefab: {fileID: 0}
+  projectileSpeed: 12
+  shootsBolt: 1
+  boltColor: {r: 0.69, g: 0.42, b: 1, a: 1}
+  boltSize: 0.35
+  boltHeight: 0.5
+  framesFolder: Brimmed_Mage
+  framesPerSecond: 6
+  idleFramesPerSecond: 3
+  framesScale: 1
+  framesPixelsPerUnit: 27
+  playerPrefab: {fileID: 4857059361104428694, guid: 043b026af2d58b048932fb52297e8b18, type: 3}
+  enemyPrefab: {fileID: 4857059361104428694, guid: 043b026af2d58b048932fb52297e8b18, type: 3}
+  attackSfx: {fileID: 0}

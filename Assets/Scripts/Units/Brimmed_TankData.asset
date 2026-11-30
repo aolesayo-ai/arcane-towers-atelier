@@ -12,13 +12,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: afb894afecdd4fc4face92f8511531bb, type: 3}
   m_Name: Brimmed_TankData
   m_EditorClassIdentifier: Assembly-CSharp::UnitData
-  unitName: "\u043A\u0430\u043C\u0435\u043D\u044C "
-  icon: {fileID: 0}
-  prefab: {fileID: 0}
-  manaCost: 5
-  maxHealth: 1800
+  displayName: "\u0421\u0442\u0430\u0440\u0456\u0439\u0448\u0438\u043D\u0430"
+  enemyDisplayName: 
+  cost: 5
+  portrait: {fileID: 0}
+  maxHp: 1800
   damage: 100
+  attackInterval: 1.5
   attackRange: 1.5
+  detectionRadius: 5
   moveSpeed: 1
-  unitType: 0
-  targetType: 2
+  bodyRadius: 0.7
+  isFlying: 0
+  canTarget: 4
+  hitDelay: 0.25
+  projectilePrefab: {fileID: 0}
+  projectileSpeed: 9
+  framesFolder: Brimmed_Tank
+  framesPerSecond: 5
+  idleFramesPerSecond: 3
+  framesScale: 1
+  framesPixelsPerUnit: 27
+  playerPrefab: {fileID: 4857059361104428694, guid: 721a5595283f4304e800a9383243b5de, type: 3}
+  enemyPrefab: {fileID: 4857059361104428694, guid: 721a5595283f4304e800a9383243b5de, type: 3}
+  attackSfx: {fileID: 0}

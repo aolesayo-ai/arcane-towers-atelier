@@ -12,13 +12,31 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: afb894afecdd4fc4face92f8511531bb, type: 3}
   m_Name: TethyaData
   m_EditorClassIdentifier: Assembly-CSharp::UnitData
-  unitName: "\u043B\u0443\u0447\u043D\u0438\u043A"
-  icon: {fileID: -8896125444110756433, guid: 98dc5f6c625fa824a9f8ca1b4e648129, type: 3}
-  prefab: {fileID: 0}
-  manaCost: 3
-  maxHealth: 320
-  damage: 55
+  displayName: "\u0422\u0435\u0442\u044C\u044F"
+  enemyDisplayName: "\u0421\u0442\u0435\u0440\u0442\u0438\u0439 \u043C\u0430\u0433"
+  cost: 3
+  portrait: {fileID: -8896125444110756433, guid: 98dc5f6c625fa824a9f8ca1b4e648129, type: 3}
+  maxHp: 400
+  damage: 65
+  attackInterval: 1
   attackRange: 5
+  detectionRadius: 6.5
   moveSpeed: 1.8
-  unitType: 0
-  targetType: 1
+  bodyRadius: 0.35
+  isFlying: 0
+  canTarget: 5
+  hitDelay: 0.25
+  projectilePrefab: {fileID: 0}
+  projectileSpeed: 12
+  shootsBolt: 1
+  boltColor: {r: 1, g: 0.84, b: 0.42, a: 1}
+  boltSize: 0.35
+  boltHeight: 0.5
+  framesFolder: Tethya
+  framesPerSecond: 13
+  idleFramesPerSecond: 2
+  framesScale: 1
+  framesPixelsPerUnit: 27
+  playerPrefab: {fileID: 1592817726676740083, guid: d57c4972450c86f4aac7d82f62bc3324, type: 3}
+  enemyPrefab: {fileID: 1592817726676740083, guid: d57c4972450c86f4aac7d82f62bc3324, type: 3}
+  attackSfx: {fileID: 0}

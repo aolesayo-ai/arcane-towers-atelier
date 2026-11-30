@@ -114,6 +114,7 @@ GameObject:
   - component: {fileID: 2057441464499761911}
   - component: {fileID: 5734100340890821045}
   - component: {fileID: 6143904326841329019}
+  - component: {fileID: 8107286955568229896}
   m_Layer: 5
   m_Name: HealthBarImage
   m_TagString: Untagged
@@ -179,6 +180,29 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &8107286955568229896
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1249021852959085204}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f78362524828f94ca84f87e199d42ba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HealthBar
+  health: {fileID: 0}
+  image: {fileID: 0}
+  stageSprites:
+  - {fileID: -5693451635876229907, guid: 4ec59635ee9d5894a8e0e1f858561436, type: 3}
+  - {fileID: -4280193686495458424, guid: 918c576e9ce59424e9e4ec8fdad582d6, type: 3}
+  - {fileID: 7254024337669347083, guid: 5178db367a7836f45b504bf838f0d056, type: 3}
+  - {fileID: 1576344156231742523, guid: 0cf5167940aeaaa49aaf56222d92d976, type: 3}
+  - {fileID: 6936742967781971644, guid: 6619f1520bd35b24ba5f656b71007489, type: 3}
+  slider: {fileID: 0}
+  label: {fileID: 0}
+  canvasSortingOrder: 1000
 --- !u!1 &1592817726676740083
 GameObject:
   m_ObjectHideFlags: 0
@@ -190,9 +214,9 @@ GameObject:
   - component: {fileID: 4110385476231238568}
   - component: {fileID: 6372597208399940391}
   - component: {fileID: 2780888763530922417}
-  - component: {fileID: 7390862440701144061}
   - component: {fileID: 2473835389544296084}
-  - component: {fileID: 6924787711293132038}
+  - component: {fileID: 866209047080430402}
+  - component: {fileID: 1688409527826111280}
   m_Layer: 0
   m_Name: Tethya
   m_TagString: Untagged
@@ -288,24 +312,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 839dfdd5579f89945b5d9cd31df0f182, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UnitMovement
-  speed: 1
-  waypointsParent: {fileID: 0}
---- !u!114 &7390862440701144061
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1592817726676740083}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 23ffe05148d129a47acfca5941e23108, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::UnitRangedAttack
-  unitData: {fileID: 11400000, guid: 3465a8dc7d66c0b47afb4c10bcd9cbb7, type: 2}
-  damage: 15
-  attackRange: 3.5
-  attackInterval: 1.5
 --- !u!114 &2473835389544296084
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -318,66 +324,34 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c5f8be9062fcef548a8b7b8fe8b34a0b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
-  unitData: {fileID: 0}
-  maxHealth: 100
-  currentHealth: 0
-  destroyOnDeath: 1
-  healthBarImage: {fileID: 6143904326841329019}
-  uiHealthSprites:
-  - {fileID: -5693451635876229907, guid: 4ec59635ee9d5894a8e0e1f858561436, type: 3}
-  - {fileID: -4280193686495458424, guid: 918c576e9ce59424e9e4ec8fdad582d6, type: 3}
-  - {fileID: 7254024337669347083, guid: 5178db367a7836f45b504bf838f0d056, type: 3}
-  - {fileID: 1576344156231742523, guid: 0cf5167940aeaaa49aaf56222d92d976, type: 3}
-  - {fileID: 6936742967781971644, guid: 6619f1520bd35b24ba5f656b71007489, type: 3}
-  healthText: {fileID: 1232197920635690889}
-  buildingRenderer: {fileID: 0}
-  destructionSprites: []
---- !u!61 &6924787711293132038
-BoxCollider2D:
+--- !u!114 &866209047080430402
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1592817726676740083}
   m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 7.21, y: 11.8}
-    newSize: {x: 7.21, y: 11.8}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Size: {x: 0.0001, y: 0.0001}
-  m_EdgeRadius: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbbb15c35c50df94ebb5a62ad9df18bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UnitCombat
+--- !u!114 &1688409527826111280
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1592817726676740083}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6081c12bcfb0f040b317d22aa8aa724, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Unit
+  spriteRenderer: {fileID: 0}
+  animator: {fileID: 0}
+  spawnDelay: 0.5
+  corpseTime: 1.2
 --- !u!1 &2662492579229527046
 GameObject:
   m_ObjectHideFlags: 0

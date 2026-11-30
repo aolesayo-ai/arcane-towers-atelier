@@ -1,0 +1,4 @@
+ppu=80.000
+pivotx=0.47352
+pivoty=0.55210
+collapse=6
