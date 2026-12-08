@@ -63,7 +63,15 @@ public class GameManager : MonoBehaviour
     public event System.Action<MatchOutcome> Ended;
 
     /// Шрифт напису результату: він точно вміє кирилицю, тому інші екрани беруть його ж.
-    public TMP_FontAsset UiFont { get { return resultText != null ? resultText.font : null; } }
+    public TMP_FontAsset UiFont
+    {
+        get
+        {
+            TMP_FontAsset styled = GameFont.Asset;      // піксельний шрифт гри, якщо його файл лежить у Resources/Fonts
+            if (styled != null) return styled;
+            return resultText != null ? resultText.font : null;
+        }
+    }
 
     Tower[] towers = new Tower[0];
     bool ending;                     // Головну споруду вже знесено: чекаємо, поки доіграє обвал, і лише тоді оголошуємо результат

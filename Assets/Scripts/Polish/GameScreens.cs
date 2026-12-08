@@ -264,15 +264,21 @@ public class GameScreens : MonoBehaviour
         playBaseY = -40f;
         playRt.anchoredPosition = new Vector2(0f, playBaseY);
 
-        TMP_Text tagline = UiKit.Label(startRoot, "Tagline", "Захисти Ательє від Забороненої Магії", 38f, UiKit.Cream,
-                                       TextAlignmentOptions.Center, FontStyles.Bold);
-        tagline.rectTransform.sizeDelta = new Vector2(1300f, 60f);
+        TMP_Text tagline = UiKit.Label(startRoot, "Tagline", "Захисти Ательє від Забороненої Магії", 30f, UiKit.Cream,
+                                       TextAlignmentOptions.Center, FontStyles.Normal);
+        tagline.enableAutoSizing = true;                 // піксельний шрифт широкий: підпис стискається, але не лізе в два рядки
+        tagline.fontSizeMin = 16f;
+        tagline.fontSizeMax = 30f;
+        tagline.rectTransform.sizeDelta = new Vector2(1300f, 44f);
         tagline.rectTransform.anchoredPosition = new Vector2(0f, -150f);
 
-        TMP_Text hint = UiKit.Label(startRoot, "Hint", "Обери карту, перетягни її на дорогу та знищ Джерело Забороненої Магії", 28f,
+        TMP_Text hint = UiKit.Label(startRoot, "Hint", "Обери карту, перетягни її на дорогу та знищ Джерело Забороненої Магії", 20f,
                                     UiKit.Cream, TextAlignmentOptions.Center, FontStyles.Normal);
+        hint.enableAutoSizing = true;
+        hint.fontSizeMin = 12f;
+        hint.fontSizeMax = 20f;
         hint.rectTransform.anchorMin = hint.rectTransform.anchorMax = new Vector2(0.5f, 0f);
-        hint.rectTransform.sizeDelta = new Vector2(1600f, 44f);
+        hint.rectTransform.sizeDelta = new Vector2(1700f, 36f);
         hint.rectTransform.anchoredPosition = new Vector2(0f, 34f);
     }
 
@@ -381,11 +387,11 @@ public class GameScreens : MonoBehaviour
         string sub = win ? "Джерело Забороненої Магії зруйновано!"
                          : lose ? "Ательє впало, але чарівниці повернуться!"
                                 : "Сили рівні. Хто кого?";
-        TMP_Text subtitle = UiKit.Label(panelRt, "Subtitle", sub, 30f, UiKit.Wood1, TextAlignmentOptions.Center, FontStyles.Bold);
+        TMP_Text subtitle = UiKit.Label(panelRt, "Subtitle", sub, 20f, UiKit.Wood1, TextAlignmentOptions.Center, FontStyles.Normal);
         subtitle.enableAutoSizing = true;
-        subtitle.fontSizeMin = 20f;
-        subtitle.fontSizeMax = 30f;
-        subtitle.rectTransform.sizeDelta = new Vector2(580f, 44f);
+        subtitle.fontSizeMin = 12f;
+        subtitle.fontSizeMax = 20f;
+        subtitle.rectTransform.sizeDelta = new Vector2(580f, 64f);
         subtitle.rectTransform.anchoredPosition = new Vector2(0f, 205f);
 
         // Зірки.
@@ -433,12 +439,18 @@ public class GameScreens : MonoBehaviour
             CanvasGroup rowGroup = row.gameObject.AddComponent<CanvasGroup>();
             rowGroup.alpha = 0f;
 
-            TMP_Text label = UiKit.Label(row, "Label", labels[i], 30f, UiKit.Wood1, TextAlignmentOptions.Left, FontStyles.Normal);
-            label.rectTransform.sizeDelta = new Vector2(380f, 50f);
+            TMP_Text label = UiKit.Label(row, "Label", labels[i], 15f, UiKit.Wood1, TextAlignmentOptions.Left, FontStyles.Normal);
+            label.enableAutoSizing = true;
+            label.fontSizeMin = 10f;
+            label.fontSizeMax = 15f;
+            label.rectTransform.sizeDelta = new Vector2(370f, 50f);
             label.rectTransform.anchoredPosition = new Vector2(-70f, 0f);
 
-            TMP_Text value = UiKit.Label(row, "Value", values[i], 34f, UiKit.Plum2, TextAlignmentOptions.Right, FontStyles.Bold);
-            value.rectTransform.sizeDelta = new Vector2(160f, 50f);
+            TMP_Text value = UiKit.Label(row, "Value", values[i], 22f, UiKit.Plum2, TextAlignmentOptions.Right, FontStyles.Normal);
+            value.enableAutoSizing = true;
+            value.fontSizeMin = 12f;
+            value.fontSizeMax = 22f;
+            value.rectTransform.sizeDelta = new Vector2(150f, 50f);
             value.rectTransform.anchoredPosition = new Vector2(180f, 0f);
 
             Image line = UiKit.Solid(row, "Line", new Color32(0xCE, 0xB8, 0x92, 0xFF));
@@ -455,9 +467,13 @@ public class GameScreens : MonoBehaviour
         buttonsGroup.blocksRaycasts = false;
 
         Button again = UiKit.PictureButton(buttons, "AgainButton", UiKit.Load("btn_again"), 3, OnAgain);
-        ((RectTransform)again.transform).anchoredPosition = new Vector2(-123f, -250f);
         Button menu = UiKit.PictureButton(buttons, "MenuButton", UiKit.Load("btn_menu"), 3, OnMenu);
-        ((RectTransform)menu.transform).anchoredPosition = new Vector2(153f, -250f);
+        RectTransform againRt = (RectTransform)again.transform;
+        RectTransform menuRt = (RectTransform)menu.transform;
+        float buttonGap = 18f;
+        float buttonsWidth = againRt.sizeDelta.x + menuRt.sizeDelta.x + buttonGap;   // обидві кнопки стоять рівно по центру панелі
+        againRt.anchoredPosition = new Vector2(-buttonsWidth / 2f + againRt.sizeDelta.x / 2f, -250f);
+        menuRt.anchoredPosition = new Vector2(buttonsWidth / 2f - menuRt.sizeDelta.x / 2f, -250f);
 
         StartCoroutine(Tween(1.9f, 0.3f, k => { buttonsGroup.alpha = k; }, () => { buttonsGroup.blocksRaycasts = true; }));
 
