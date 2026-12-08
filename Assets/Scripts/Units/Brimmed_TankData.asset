@@ -29,10 +29,14 @@ MonoBehaviour:
   projectilePrefab: {fileID: 0}
   projectileSpeed: 9
   framesFolder: Brimmed_Tank
-  framesPerSecond: 5
+  framesPerSecond: 9
   idleFramesPerSecond: 3
   framesScale: 1
   framesPixelsPerUnit: 27
   playerPrefab: {fileID: 4857059361104428694, guid: 721a5595283f4304e800a9383243b5de, type: 3}
   enemyPrefab: {fileID: 4857059361104428694, guid: 721a5595283f4304e800a9383243b5de, type: 3}
   attackSfx: {fileID: 0}
+  explodesOnDeath: 1
+  deathBlastRadius: 2
+  deathBlastDamage: 120
+  walkStyle: 3

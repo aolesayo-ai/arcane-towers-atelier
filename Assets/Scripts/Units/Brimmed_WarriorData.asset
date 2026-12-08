@@ -29,10 +29,12 @@ MonoBehaviour:
   projectilePrefab: {fileID: 0}
   projectileSpeed: 9
   framesFolder: Brimmed_Warrior
-  framesPerSecond: 9
+  framesPerSecond: 12
   idleFramesPerSecond: 3
   framesScale: 1
   framesPixelsPerUnit: 27
   playerPrefab: {fileID: 4857059361104428694, guid: f41f0bcb0c89a534aa51ac2f034ad71c, type: 3}
   enemyPrefab: {fileID: 4857059361104428694, guid: f41f0bcb0c89a534aa51ac2f034ad71c, type: 3}
   attackSfx: {fileID: 0}
+  walkStyle: 1
+  walkLegHeight: 0.3

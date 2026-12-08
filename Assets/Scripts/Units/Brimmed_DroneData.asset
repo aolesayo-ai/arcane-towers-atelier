@@ -29,10 +29,11 @@ MonoBehaviour:
   projectilePrefab: {fileID: 0}
   projectileSpeed: 9
   framesFolder: Brimmed_Drone
-  framesPerSecond: 7
-  idleFramesPerSecond: 3
+  framesPerSecond: 10
+  idleFramesPerSecond: 8
   framesScale: 1
   framesPixelsPerUnit: 27
   playerPrefab: {fileID: 4857059361104428694, guid: 2bfc2f1a5b19ff740a281f8f6d213759, type: 3}
   enemyPrefab: {fileID: 4857059361104428694, guid: 2bfc2f1a5b19ff740a281f8f6d213759, type: 3}
   attackSfx: {fileID: 0}
+  walkStyle: 4

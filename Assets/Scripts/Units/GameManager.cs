@@ -119,19 +119,32 @@ public class GameManager : MonoBehaviour
         Finish(outcome);
     }
 
-    // Час вийшов: перемагає той, у кого більше сумарного HP веж (рівно = нічия).
+    // Час вийшов. Спочатку порівнюємо, хто знищив більше бічних веж; якщо порівну, перемагає той,
+    // у кого більше сумарного HP веж; і якщо знову порівну, це нічия.
     void EndByTime()
     {
         float player = 0f;
         float enemy = 0f;
+        int playerLost = 0;
+        int enemyLost = 0;
         foreach (Tower tower in towers)
         {
             if (tower == null) continue;
-            if (tower.Team == Team.Player) player += tower.CurrentHp;
-            else enemy += tower.CurrentHp;
+            bool lost = tower.IsDead && !tower.IsMainBuilding;
+            if (tower.Team == Team.Player)
+            {
+                player += tower.CurrentHp;
+                if (lost) playerLost++;
+            }
+            else
+            {
+                enemy += tower.CurrentHp;
+                if (lost) enemyLost++;
+            }
         }
 
-        if (Mathf.Approximately(player, enemy)) Finish(MatchOutcome.Draw);
+        if (enemyLost != playerLost) Finish(enemyLost > playerLost ? MatchOutcome.Victory : MatchOutcome.Defeat);
+        else if (Mathf.Approximately(player, enemy)) Finish(MatchOutcome.Draw);
         else Finish(player > enemy ? MatchOutcome.Victory : MatchOutcome.Defeat);
     }
 

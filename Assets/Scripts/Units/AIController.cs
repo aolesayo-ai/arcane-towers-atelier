@@ -1,6 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+/// Рівень складності ворога. Міняється лише швидкість реакції: чорнило й правила в усіх рівнів однакові.
+public enum AIDifficulty { Easy, Normal, Hard }
+
 /// Ворожий «гравець»: має своє чорнило, сам вибирає карту й дорогу та випускає юніта (розділ 8 плану).
 /// Грає за тими самими правилами, що й гравець: платить чорнилом, юніти з'являються на початку дороги.
 ///
@@ -39,6 +42,10 @@ public class AIController : MonoBehaviour
     [Tooltip("За скільки секунд до появи юніта ворога на його дорозі спалахує рожеве коло-попередження (0 = без попередження)")]
     [SerializeField] float warnTime = 0.9f;
 
+    [Header("Складність")]
+    [Tooltip("Easy: ворог думає повільніше й рідше кидає закляття. Normal: як налаштовано нижче. Hard: думає швидше й частіше кидає закляття. Чорнило й правила в усіх рівнів однакові.")]
+    [SerializeField] AIDifficulty difficulty = AIDifficulty.Normal;
+
     [Header("Закляття ворога (необов'язково)")]
     [Tooltip("Які закляття вміє кидати ворог: перетягни сюди KifriData і HealSealData. Порожньо = закляттів немає")]
     [SerializeField] SpellData[] spells;
@@ -72,6 +79,14 @@ public class AIController : MonoBehaviour
     public UnitData NextCard { get { return nextCard; } }
     public int SpellsCast { get; private set; }
 
+    public AIDifficulty Difficulty { get { return difficulty; } }
+
+    // Множник усіх пауз ворога: Easy думає в 1.6 раза довше, Hard майже вдвічі швидше (0.6).
+    float ThinkScale
+    {
+        get { return difficulty == AIDifficulty.Easy ? 1.6f : difficulty == AIDifficulty.Hard ? 0.6f : 1f; }
+    }
+
     void Start()
     {
         game = FindAnyObjectByType<GameManager>();
@@ -84,8 +99,8 @@ public class AIController : MonoBehaviour
         }
 
         ink = startInk;
-        timer = firstPlayDelay;
-        spellTimer = firstSpellDelay;
+        timer = firstPlayDelay * ThinkScale;
+        spellTimer = firstSpellDelay * ThinkScale;
         nextCard = PickCard(null);
     }
 
@@ -138,7 +153,7 @@ public class AIController : MonoBehaviour
         spawner.SpawnAtLaneStart(card, Team.Enemy, pendingLane);
 
         nextCard = PickCard(card);
-        timer = Random.Range(minThinkTime, maxThinkTime);
+        timer = Random.Range(minThinkTime, maxThinkTime) * ThinkScale;
     }
 
     // Випадкова карта з колоди; одну й ту саму двічі поспіль не беремо (якщо в колоді є інші).
@@ -207,7 +222,7 @@ public class AIController : MonoBehaviour
 
     void ScheduleNextSpell()
     {
-        spellTimer = Random.Range(minSpellGap, maxSpellGap);
+        spellTimer = Random.Range(minSpellGap, maxSpellGap) * ThinkScale;
         savingTime = 0f;
         spellScan = 0f;
     }

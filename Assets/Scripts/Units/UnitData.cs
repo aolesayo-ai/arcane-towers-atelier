@@ -53,6 +53,23 @@ public class UnitData : CardData
     [Tooltip("Скільки пікселів кадру припадає на 1 одиницю світу. Більше число = менший персонаж. Постав однакове число кільком юнітам, щоб вони були однакового розміру. 0 = розмір беруть зі звичайного спрайта")]
     public float framesPixelsPerUnit = 0f;
 
+    [Header("Хода юніта (кроки кодом)")]
+    [Tooltip("None: ходять самі кадри з папки (Коко, Тетья). Legs: з кадру будуються кроки ногами (гоблін, Агата). Float: плащ чи щупальця майорять хвилями (для тих, хто без ніг: Маг, Танк, Дрон).")]
+    public WalkStyle walkStyle = WalkStyle.None;
+    [Range(0.1f, 0.6f)]
+    [Tooltip("Лише для Legs: яка нижня частина тіла вважається ногами (0.3 = нижні 30% висоти спрайта).")]
+    public float walkLegHeight = 0.3f;
+    [Tooltip("Світлий контур навколо кадрів (щоб темний юніт не зливався з тлом). Прозорий (Alpha = 0) = без контуру.")]
+    public Color outlineColor = new Color(0f, 0f, 0f, 0f);
+
+    [Header("Вибух при смерті (необов'язково)")]
+    [Tooltip("Увімкни, щоб юніт при смерті вибухав і бив усіх ворогів навколо (Агата)")]
+    public bool explodesOnDeath;
+    [Tooltip("Радіус вибуху в одиницях світу")]
+    public float deathBlastRadius = 2f;
+    [Tooltip("Шкода кожному ворогу в радіусі (по спорудах теж)")]
+    public float deathBlastDamage = 120f;
+
     [Header("Візуал і звук")]
     public GameObject playerPrefab;
     public GameObject enemyPrefab;

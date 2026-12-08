@@ -41,6 +41,7 @@ public class UnitAnimator : MonoBehaviour
     Color baseColor;
     FrameSet frames;       // піксельні кадри з PNG (null = малюємо звичайний спрайт з префаба)
     float frameClock;      // скільки кадрів уже програно в циклі idle/move
+    int lastFrameIndex = -1;   // який кадр ходи був минулого разу (щоб помітити крок)
 
     float spriteH;        // висота спрайта (одиниці спрайта: так само рахується локальне зміщення)
     float bottom;          // нижній край спрайта: щоб при стисканні «ноги» лишались на місці
@@ -103,6 +104,16 @@ public class UnitAnimator : MonoBehaviour
             FrameSet set = FrameLibrary.Get(data.framesFolder, height, ppu);
             if (set.HasAny)
             {
+                // Кроки ногами чи хвилі плаща, добудовані кодом поверх кадрів з PNG, і світлий контур (див. WalkFrames).
+                string setKey = data.framesFolder + "@" + height.ToString("F3") + "@" + ppu.ToString("F3");
+                if (data.walkStyle != WalkStyle.None)
+                {
+                    set = WalkFrames.Apply(set, setKey, data.walkStyle, data.walkLegHeight);
+                }
+                if (data.outlineColor.a > 0.01f)
+                {
+                    set = WalkFrames.AddOutline(set, setKey + "@" + data.walkStyle, data.outlineColor);
+                }
                 frames = set;
                 sr.sprite = set.First;
             }
@@ -117,6 +128,9 @@ public class UnitAnimator : MonoBehaviour
         health = owner.Health;
         health.Damaged += OnDamaged;
         health.Healed += OnHealed;
+
+        // Кільце команди й (за потреби) тінь на землі під юнітом.
+        gameObject.AddComponent<UnitGround>().Init(owner, data, sr);
 
         return sr;
     }
@@ -249,6 +263,25 @@ public class UnitAnimator : MonoBehaviour
         // ----- Тремтіння від удару -----
         float shake = flashColor == HitTint ? flashK * 0.02f * Mathf.Sin(age * 90f) : 0f;
 
+        // ----- Крок ногами: тіло на 1 піксель підстрибує, крім моменту, коли стопа торкається землі;
+        //       мантія ширяє: тіло двічі за цикл плавно піднімається й опускається -----
+        float pixelBob = 0f;
+        if (frames != null && moveBlend > 0.5f && frames.move.Length > 0 &&
+            (data.walkStyle == WalkStyle.Legs || data.walkStyle == WalkStyle.Robe))
+        {
+            int stepIndex = (int)frameClock % frames.move.Length;
+            float stepPhase = 2f * Mathf.PI * stepIndex / frames.move.Length;
+            float pixel = 1f / Mathf.Max(1f, sr.sprite.pixelsPerUnit);
+            if (data.walkStyle == WalkStyle.Legs)
+            {
+                if (Mathf.Abs(Mathf.Cos(stepPhase)) >= 0.7f) pixelBob = pixel;
+            }
+            else
+            {
+                pixelBob = Mathf.Round(1.2f * Mathf.Cos(2f * stepPhase)) * pixel;
+            }
+        }
+
         // ----- Збираємо все разом -----
         float k = data.animationStrength;
         float pop = Pop(age / AppearTime);                   // поява з невеликим перельотом
@@ -260,7 +293,7 @@ public class UnitAnimator : MonoBehaviour
         float angle = ((-lean - attackLean) * f + sway) * shapeK;   // нахил уперед = за годинниковою стрілкою, коли дивиться праворуч
 
         float x = (forward * f + shake) * k * spriteH;
-        float y = offY * k * spriteH + bottom * (1f - scaleY);   // другий доданок тримає «ноги» на місці
+        float y = offY * k * spriteH + bottom * (1f - scaleY) + pixelBob;   // другий доданок тримає «ноги» на місці
 
         visual.localPosition = new Vector3(x, y, 0f);
         visual.localScale = new Vector3(scaleX, scaleY, 1f);
@@ -302,11 +335,26 @@ public class UnitAnimator : MonoBehaviour
                 float fps = data.framesPerSecond;
                 if (!walk && loop == frames.idle && data.idleFramesPerSecond > 0f) fps = data.idleFramesPerSecond;
                 frameClock += dt * Mathf.Max(0.1f, fps);
-                next = loop[(int)frameClock % loop.Length];
+                int index = (int)frameClock % loop.Length;
+                next = loop[index];
+                if (walk && data.walkStyle == WalkStyle.Legs && index != lastFrameIndex) FootStep(index, loop.Length);
+                lastFrameIndex = walk ? index : -1;
             }
         }
 
         if (next != null && sr.sprite != next) sr.sprite = next;
+    }
+
+    // Хмаринка пилу з-під ноги в ті два кадри циклу, коли стопа торкається землі.
+    void FootStep(int index, int count)
+    {
+        if (count < 4 || moveBlend < 0.5f) return;
+        if (index % (count / 2) != count / 4) return;
+
+        float f = unit.Facing;
+        float footY = unit.Position.y + bottom * Mathf.Abs(transform.lossyScale.y) + 0.2f;
+        Vector2 foot = new Vector2(unit.Position.x - f * 0.25f, footY);
+        PixelFx.Dust(foot, new Color(0.85f, 0.8f, 0.7f, 0.4f), 0.18f, 0.35f, new Vector2(-f * 0.3f, 0.25f), false);
     }
 
     // Смерть: літаючий падає й крутиться, наземний просідає й розпливається; обидва згасають.

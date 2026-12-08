@@ -29,10 +29,15 @@ MonoBehaviour:
   projectilePrefab: {fileID: 0}
   projectileSpeed: 9
   framesFolder: Agata
-  framesPerSecond: 5
+  framesPerSecond: 6.5
   idleFramesPerSecond: 2
   framesScale: 1
   framesPixelsPerUnit: 27
   playerPrefab: {fileID: 4857059361104428694, guid: 3eadf50d0371e2f4e86d43a1899d8193, type: 3}
   enemyPrefab: {fileID: 4857059361104428694, guid: 3eadf50d0371e2f4e86d43a1899d8193, type: 3}
   attackSfx: {fileID: 0}
+  explodesOnDeath: 1
+  deathBlastRadius: 2
+  deathBlastDamage: 120
+  walkStyle: 1
+  walkLegHeight: 0.28

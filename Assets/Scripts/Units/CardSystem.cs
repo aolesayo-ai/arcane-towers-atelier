@@ -19,6 +19,8 @@ public class CardSystem : MonoBehaviour
 
     [Header("Колода: перші карти йдуть у руку, решта чекає в черзі")]
     [SerializeField] CardData[] deck;
+    [Tooltip("Перемішувати колоду на початку кожного матчу (Fisher–Yates). Вимкнеш: рука береться по порядку з колоди")]
+    [SerializeField] bool shuffleDeck = true;
 
     [Header("Рука: кнопки-карти внизу екрана")]
     [SerializeField] CardView[] slots;
@@ -84,12 +86,25 @@ public class CardSystem : MonoBehaviour
         handRect = slots[0].transform.parent as RectTransform;
         HoveredLane = -1;
 
+        // Колоду перемішуємо (Fisher–Yates) на копії, щоб не міняти порядок в Inspector.
+        CardData[] order = (CardData[])deck.Clone();
+        if (shuffleDeck)
+        {
+            for (int i = order.Length - 1; i > 0; i--)
+            {
+                int j = Random.Range(0, i + 1);
+                CardData swap = order[i];
+                order[i] = order[j];
+                order[j] = swap;
+            }
+        }
+
         // Перші карти колоди беремо в руку, решта стає в чергу.
         hand = new CardData[slots.Length];
-        for (int i = 0; i < deck.Length; i++)
+        for (int i = 0; i < order.Length; i++)
         {
-            if (i < hand.Length) hand[i] = deck[i];
-            else queue.Enqueue(deck[i]);
+            if (i < hand.Length) hand[i] = order[i];
+            else queue.Enqueue(order[i]);
         }
 
         for (int i = 0; i < slots.Length; i++)

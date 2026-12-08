@@ -1569,6 +1569,7 @@ MonoBehaviour:
   minThinkTime: 2
   maxThinkTime: 5
   warnTime: 0.9
+  difficulty: 1
   spells:
   - {fileID: 11400000, guid: 6bc6eb777b5f5e045b05df88a9be3b72, type: 2}
   - {fileID: 11400000, guid: 36940b7846b3fd0428d839c8402ac410, type: 2}
@@ -2132,7 +2133,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 86587d0e48ad1b54b86ca823fb33d837, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -2956,7 +2957,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
+  m_Sprite: {fileID: 21300000, guid: d6d9bcb8e2e4e474baa7dadf26ac2571, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -5453,7 +5454,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 4467d305578dc2a41b83753a4255869c, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -6055,6 +6056,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 3465a8dc7d66c0b47afb4c10bcd9cbb7, type: 2}
   - {fileID: 11400000, guid: 6bc6eb777b5f5e045b05df88a9be3b72, type: 2}
   - {fileID: 11400000, guid: 36940b7846b3fd0428d839c8402ac410, type: 2}
+  shuffleDeck: 1
   slots:
   - {fileID: 1746915791}
   - {fileID: 1320916130}
@@ -6535,7 +6537,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 397f235158db4844bab247c5878d675f, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0

@@ -17,6 +17,8 @@ public class SoundDirector : MonoBehaviour
 
     readonly HashSet<ITargetable> seen = new HashSet<ITargetable>();
     float scanClock;
+    GameManager manager;          // від нього знаємо, коли почалась остання хвилина (подвійне чорнило)
+    bool tense;                   // напружена музика вже ввімкнена
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void ResetOnPlay()
@@ -55,6 +57,8 @@ public class SoundDirector : MonoBehaviour
 
     void Update()
     {
+        UpdateMusicTension();
+
         scanClock -= Time.unscaledDeltaTime;
         if (scanClock > 0f) return;
         scanClock = ScanInterval;
@@ -66,6 +70,22 @@ public class SoundDirector : MonoBehaviour
             if (target == null || seen.Contains(target)) continue;
             Watch(target);
         }
+    }
+
+    // В останню хвилину (коли чорнило відновлюється вдвічі швидше) плавно переходимо на прискорену версію бойової музики.
+    void UpdateMusicTension()
+    {
+        if (manager == null)
+        {
+            manager = FindAnyObjectByType<GameManager>();
+            if (manager == null) return;
+        }
+
+        if (manager.Elapsed < 1f) tense = false;             // новий матч: знову звичайна музика
+        if (tense || !manager.DoubleInk) return;
+
+        tense = true;
+        SoundFx.PlayMusic("music_battle_fast");
     }
 
     // Новий боєць або вежа: підписуємось на її події й граємо звук появи (лише для юнітів).

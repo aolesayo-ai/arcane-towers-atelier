@@ -125,7 +125,13 @@ public class SpellInstance : MonoBehaviour
             bool building = (hit[i].Kind & TargetMask.Building) != 0;
             float damage = building ? data.amount * data.buildingMultiplier : data.amount;
             hit[i].TakeDamage(damage);
+
+            // Додатково: вихор сповільнює ворожі війська (споруди не рухаються, тому їх не стосується).
+            Unit unit = hit[i] as Unit;
+            if (unit != null && !unit.IsDead && data.slowMultiplier < 0.999f) unit.ApplySlow(data.slowMultiplier, data.slowDuration);
         }
+
+        if (hit.Count > 0) CameraShake.Shake(0.18f, 0.3f);      // удар відчутно «б'є» по екрану
     }
 
     void UpdateVortex(SpriteRenderer[] vortex, float k, float time)

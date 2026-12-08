@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public enum UnitState { Spawning, Moving, Chasing, Attacking, Dead }
@@ -180,11 +181,36 @@ public class Unit : MonoBehaviour, ITargetable
     {
         State = UnitState.Dead;
         UnitRegistry.Unregister(this);
+        if (Data != null && Data.explodesOnDeath) Explode();
         if (animator != null) animator.SetTrigger("Die");
 
         // Труп ні на що не впливає: вимикаємо колайдери й прибираємо після анімації.
         foreach (Collider2D c in GetComponentsInChildren<Collider2D>()) c.enabled = false;
         Destroy(gameObject, corpseTime);
+    }
+
+    // Вибух при смерті (Агата): шкода всім ворогам у радіусі, спалах і невеликий струс камери.
+    void Explode()
+    {
+        Vector2 center = transform.position;
+
+        // Спершу збираємо цілі окремо: шкода може вбити ціль і змінити UnitRegistry.
+        List<ITargetable> hit = new List<ITargetable>();
+        IReadOnlyList<ITargetable> all = UnitRegistry.All;
+        for (int i = 0; i < all.Count; i++)
+        {
+            ITargetable t = all[i];
+            if (t == null || t.IsDead || t.Team == Team) continue;
+            if (UnitRegistry.EdgeDistance(center, t) > Data.deathBlastRadius) continue;
+            hit.Add(t);
+        }
+
+        for (int i = 0; i < hit.Count; i++) hit[i].TakeDamage(Data.deathBlastDamage);
+
+        Color color = Team == Team.Player ? new Color(1f, 0.55f, 0.15f) : new Color(0.7f, 0.3f, 0.95f);
+        DeathBlast.Spawn(center, Data.deathBlastRadius, color);
+        SoundFx.Play(SoundId.Spell, 0.9f, 0.7f);
+        CameraShake.Shake(0.1f, 0.25f);
     }
 
     void OnDestroy()

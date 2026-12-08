@@ -33,10 +33,12 @@ MonoBehaviour:
   boltSize: 0.35
   boltHeight: 0.5
   framesFolder: Brimmed_Mage
-  framesPerSecond: 6
+  framesPerSecond: 9
   idleFramesPerSecond: 3
   framesScale: 1
   framesPixelsPerUnit: 27
   playerPrefab: {fileID: 4857059361104428694, guid: 043b026af2d58b048932fb52297e8b18, type: 3}
   enemyPrefab: {fileID: 4857059361104428694, guid: 043b026af2d58b048932fb52297e8b18, type: 3}
   attackSfx: {fileID: 0}
+  walkStyle: 2
+  outlineColor: {r: 0.66, g: 0.5, b: 1, a: 0.9}
